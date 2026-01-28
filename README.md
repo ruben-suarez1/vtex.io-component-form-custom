@@ -1,219 +1,101 @@
+# Component Custom Form (VTEX IO)
 
-# SEO TAGS
+Este componente fue desarrollado para extender funcionalidades específicas de una tienda **VTEX IO**, permitiendo crear **formularios dinámicos y configurables desde el Site Editor**, con validación, persistencia en Master Data y manejo de estados (loading, error, éxito).
 
-<!-- DOCS-IGNORE:start -->
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-1-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
-<!-- DOCS-IGNORE:end -->
+Su propósito es brindar una solución **reutilizable, flexible y fácilmente integrable** para campañas, registros promocionales o formularios personalizados.
 
-The **Seo Tags** app provides blocks that can help you to render a seo meta tags and custom schemas if the browser path is included in the indicated urls.
+---
 
-## Configuration 
+## 📌 Información del componente
 
-To use this component you need:
+- **Nombre:** `component-custom-form`
+- **Vendor:** `asylummarketing`
+- **Versión:** `0.0.1`
+- **Componente principal:** `customForm`
+- **Tipo de comportamiento:** `form-submit`
+- **Builders:** `react 3.x`, `store 0.x`, `docs 0.x`
 
-1. Add the seo tags app to your theme's dependencies in the `manifest.json`:
+---
 
-```diff
-"dependencies": {
-+   "{account}.seo-tags": "0.x"
-}
+## 🧩 Instalación
+
+```bash
+vtex install asylummarketing.component-custom-form
 ```
 
-Now, you are able to use all blocks exported by the `seo-tags` app. Check out the full list below:
+---
 
-| Block name | Description | 
-| --------  | ------------ | 
-| `seo-schema-pdp` | Defines the block that renders the desired schema in the PDP if the **productId** coincides with the **productId** declared in the custom schema. (This interface only works in PDP pages) |
-| `seo-schema-plp` | Defines the block that renders the desired schema in any page if the browser path coincides with the **url** declared in the custom schema. |
-| `open-graph-tags` | Defines the block that renders a open graph meta tags in any page if the browser path coincides with the **url** declared in the **metaTags** object. |
+## 🚀 Uso en bloques
 
-### `seo-schema-pdp`
-
-Declare the app block in your store theme inside the `store.product` block.
-
-```diff
+```json
 {
-  "store.product": {
-    "children": [ "responsive-layout.desktop#pdp"]
-  },
-  "responsive-layout.desktop#pdp": {
-    "children": [
-+     "seo-schema-pdp",
-      "..."
-    ]
+  "component-custom-form": {
+    "component": "customForm"
   }
 }
 ```
 
-```jsonc
-"seo-schema-pdp" {
-  "props": {
-    "schemas": [
-      {
-        "productId": "3067",
-        "data": {
-          "@context": "https://schema.org/", 
-          "@type": "Product", 
-          "name": "Pants Deportivos GOLD TAB® para Mujer",
-          "image": "https://levimx.vtexassets.com/arquivos/ids/703290-150-auto?v=637986961661130000&width=150&height=auto&aspect=true",
-          "description": "Con los Pants Deportivos para mujer GOLD TAB® eleva tu estilo. Explora nuestra selección de sweatpants para un look juvenil. ¡Descúbrelos!",
-          "brand": {
-            "@type": "Brand",
-            "name": "Levi’s"
-          },
-          "sku": "",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "5"
-          }
-        }
-      }
-    ]
-  }
-}
-```
+Inserta este bloque en el template deseado desde el Site Editor.
 
-### `seo-schema-pdp` props
+---
 
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `schemas` | `SeoSchemaPdpSchema[]` | Array of custom schemas. | `undefined` |
+## ⚙️ Props disponibles
 
-### `SeoSchemaPdpSchema`
+Configurables desde el **Site Editor** gracias al `schema`.
 
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `productId` | `string` | ![https://img.shields.io/badge/-Mandatory-red](https://img.shields.io/badge/-Mandatory-red) ProductId against which the product context id will be compared to determine if custom schema is rendered or not. | `undefined` |
-| `data` | `object` | Custom schema that will be rendered if the productId coincides with the product context id. | `undefined` |
+| Prop | Tipo | Descripción | Default |
+|------|------|-------------|---------|
+| `entity` | string | Acrónimo de la entidad Master Data | FE |
+| `logo` | string | URL del logo | - |
+| `text` | string | Texto superior | - |
+| `subtitle` | string | Subtítulo | - |
+| `italicSubtitle` | boolean | Subtítulo en cursiva | false |
+| `fields` | array | Campos dinámicos | [] |
+| `termsText` | string | Texto de términos | Acepto política... |
+| `promoCode` | string | Código promocional | F455GF |
+| `successText` | string (HTML) | Texto de éxito | Texto por defecto |
+| `submitButtonText` | string | Texto botón | Registrarse |
+| `cancelText` | string | Texto cancelar | ¡Gracias, NO deseo participar! |
+| `cancelUrl` | string | URL cancelar | / |
 
+---
 
-### `seo-schema-plp`
+## 🧠 Lógica Interna
 
-Declare the app block in your store theme.
+1. Renderiza campos dinámicos según `fields`.
+2. Valida correos duplicados en Master Data.
+3. Guarda el registro vía API REST.
+4. Maneja estados de loading, error y éxito.
+5. Flujo completo sin recarga de página.
 
-```diff
+---
+
+## 🎨 Estilos
+
+El componente usa **CSS Modules** (`formCss.css`) para encapsular estilos y facilitar personalización.
+
+---
+
+## 🧪 Dependencias
+
+```json
 {
-  "...": {
-    "children": [
-+     "seo-schema-plp",
-      "..."
-    ]
-  }
+  "vtex.css-handles": "0.x",
+  "vtex.styleguide": "9.x"
 }
 ```
 
-```jsonc
-"seo-schema-plp" {
-  "props": {
-    "schemas": [
-      {
-        "url": "/hombre/accesorios/underwear-y-socks",
-        "data": {
-          "@context": "https://schema.org/", 
-          "@type": "Product", 
-          "name": "Ropa Interior para Hombre Levi's®",
-          "image": "https://levimx.vtexassets.com/arquivos/ids/840085-660-800?width=660&height=800&aspect=true",
-          "description": "¿Buscas Ropa Interior para hombre? Explora nuestro catálogo y encuentra boxers, calcetines y más. ¡Todo disponible en nuestra tienda en línea!",
-          "brand": {
-            "@type": "Brand",
-            "name": "Levi’s"
-          },
-          "sku": "",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "5"
-          }
-        }
-      }
-    ]
-  }
-}
-```
-### `seo-schema-plp` props
+La entidad de Master Data debe existir previamente.
 
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `schemas` | `SeoSchemaPlpSchema[]` | Array of custom schemas. | `undefined` |
+---
 
-### `SeoSchemaPlpSchema`
+## 🧑‍💻 Autor
 
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `url` | `string` | ![https://img.shields.io/badge/-Mandatory-red](https://img.shields.io/badge/-Mandatory-red) Url against which the browser path will be compared to determine if custom schema is rendered or not. | `undefined` |
-| `data` | `object` | Custom schema that will be rendered if the browser path coincides with the schema url. | `undefined` |
+Desarrollado por Rubén Darío Suárez  
+📧 [rsuarez@asylummarketing.com](mailto:rsuarez@asylummarketing.com)
 
+---
 
+## 📄 Licencia
 
-
-
-### `open-graph-tags`
-
-Declare the app block in your store theme.
-
-```diff
-"...": {
-  "children": [
-+   "open-graph-tags",
-  ]
-}
-```
-
-```jsonc
-"open-graph-tags" {
-  "props": {
-    "metaTags": [
-      {
-        "url": "/levis-gold-tab-sweatpants-a3743-0000/p",
-        "tags": [
-          {
-            "property": "og:title",
-            "content": "Pants Deportivos GOLD TAB® para Mujer | Levi's® México"
-          },
-          {
-            "property": "og:image",
-            "content": "https://levimx.vtexassets.com/arquivos/ids/703290/A3743-0000_1.jpg?v=637986961661130000"
-          },
-          {
-            "property": "og:description",
-            "content": "Con los pants deportivos para mujer GOLD TAB® eleva tu estilo. Explora nuestra selección de sweatpants para un look juvenil y cómodo ¡Descúbrelos aquí!"
-          },
-          {
-            "property": "og:type",
-            "content": "website"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-### `open-graph-tags` props
-
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `metaTags` | `OpenGraphTagsMetaTags[]` | Array of custom meta tags. | `undefined` |
-
-### `OpenGraphTagsMetaTags`
-
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `url` | `string` | ![https://img.shields.io/badge/-Mandatory-red](https://img.shields.io/badge/-Mandatory-red) Url against which the browser path will be compared to determine if custom meta tags are rendered or not. | `undefined` |
-| `OpenGraphTag` | `OpenGraphTag[]` | Custom tags that will be rendered if the browser path coincides with the meta tags url. | `undefined` |
-
-### `OpenGraphTag`
-
-| Prop name | Type | Description | Default value |
-| --- | --- | --- | --- |
-| `property` | `string` | ![https://img.shields.io/badge/-Mandatory-red](https://img.shields.io/badge/-Mandatory-red) Text to set in meta tag property attribute. | `undefined` |
-| `content` | `string` | ![https://img.shields.io/badge/-Mandatory-red](https://img.shields.io/badge/-Mandatory-red) Text to set in meta tag content attribute. | `undefined` |
-
-<!-- DOCS-IGNORE:start -->
+MIT
